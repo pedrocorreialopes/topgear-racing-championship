@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Top Gear Racing Championship</title>
+<meta name="description" content="Jogo de corrida arcade 3D com campeonato, garagem, oficina e 8 circuitos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl" aria-label="Cena 3D do jogo"></canvas>
+
+<main id="ui"></main>
+
+<section id="hud" class="hidden" aria-label="Painel de corrida">
+  <canvas id="speedfx"></canvas>
+  <div class="hud-tl">
+    <div class="pos"><b id="h-pos">1</b><span id="h-total">/10</span><small>POSIÇÃO</small></div>
+    <div class="lapbox">
+      <div>VOLTA <b id="h-lap">1/3</b></div>
+      <div class="time" id="h-time">0:00.00</div>
+      <div class="sub">MELHOR <span id="h-best">--</span></div>
+    </div>
+    <ol id="h-board"></ol>
+  </div>
+  <div class="hud-tr">
+    <button id="h-pause" aria-label="Pausar">❚❚</button>
+    <canvas id="minimap" width="220" height="220"></canvas>
+    <div id="h-weather"></div>
+  </div>
+  <div id="h-msg"></div>
+  <div id="h-toast"></div>
+  <div id="h-near"></div>
+  <div class="hud-br">
+    <canvas id="speedo" width="300" height="300"></canvas>
+  </div>
+  <div class="hud-bc">
+    <div class="bar nitro"><span>NOS</span><i id="h-nitro"></i></div>
+    <div class="bar health"><span>CARRO</span><i id="h-health"></i></div>
+  </div>
+  <div id="touch">
+    <div class="t-left">
+      <button data-touch="left" aria-label="Esquerda">◀</button>
+      <button data-touch="right" aria-label="Direita">▶</button>
+    </div>
+    <div class="t-right">
+      <button data-touch="nitro" class="t-nos">NOS</button>
+      <button data-touch="hand" class="t-hand">DRIFT</button>
+      <button data-touch="brake" class="t-brake">FREIO</button>
+      <button data-touch="gas" class="t-gas">ACEL</button>
+    </div>
+  </div>
+</section>
+
+<div id="wipe"></div>
+<div id="fxlayer"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/save.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/input.js"></script>
+<script src="js/models.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/track.js"></script>
+<script src="js/race.js"></script>
+<script src="js/showroom.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
